@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>양평 글램핑 일정표</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root {
+  --bg: #f3f5f1;
+  --surface: #ffffff;
+  --fg: #1d2a22;
+  --muted: #5d6b62;
+  --line: #d9e0d9;
+  --pine: #2f5d46;
+  --pine-soft: #e3ede6;
+  --ember: #c8551f;
+  --ember-soft: #fbe9df;
+  --danger: #d0202b;
+  --danger-soft: #fdeaea;
+  --font-display: "Jua", "Noto Sans KR", system-ui, sans-serif;
+  --font-body: "Noto Sans KR", system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121814; --surface: #1a231d; --fg: #e6ece7; --muted: #9aaa9f; --line: #2c3a31;
+    --pine: #7fc19b; --pine-soft: #1f3328; --ember: #f08a55; --ember-soft: #3a2419;
+    --danger: #ff6b6b; --danger-soft: #3a1618;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121814; --surface: #1a231d; --fg: #e6ece7; --muted: #9aaa9f; --line: #2c3a31;
+  --pine: #7fc19b; --pine-soft: #1f3328; --ember: #f08a55; --ember-soft: #3a2419;
+  --danger: #ff6b6b; --danger-soft: #3a1618;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.6;
+}
+.wrap {
+  max-width: 880px; margin: 0 auto;
+  padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 40px;
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.15; }
+h2 { font-size: 26px; display: flex; align-items: baseline; gap: 10px; }
+h2 small { font-family: var(--font-body); font-size: 13px; color: var(--muted); font-weight: 400; }
+h3 { font-size: 20px; }
+.eyebrow { font-size: 12px; letter-spacing: .12em; color: var(--pine); font-weight: 700; }
+section { display: flex; flex-direction: column; gap: 16px; }
+
+header { display: flex; flex-direction: column; gap: 14px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.fact {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 14px; font-size: 14px;
+}
+.fact b { color: var(--pine); }
+
+.days { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.day { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; min-width: 0; }
+.day h3 { margin-bottom: 12px; }
+.timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.timeline li {
+  display: grid; grid-template-columns: 118px 1fr; gap: 12px;
+  padding: 10px 0; border-top: 1px dashed var(--line);
+}
+.timeline li:first-child { border-top: 0; }
+.time { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--pine); font-size: 14px; }
+.what { min-width: 0; }
+.what .place { color: var(--muted); font-size: 13px; }
+.what .note { display: block; font-size: 13px; color: var(--muted); }
+.timeline li.key { background: var(--ember-soft); border-radius: 10px; padding: 10px; border-top-color: transparent; }
+.timeline li.now {
+  background: var(--pine-soft); border-radius: 10px; padding: 10px;
+  border-top-color: transparent; box-shadow: inset 0 0 0 2px var(--pine);
+}
+.timeline li.now + li { border-top-color: transparent; }
+.timeline li.past { opacity: .5; }
+.now-badge {
+  display: inline-block; font-size: 11px; font-weight: 700; color: var(--surface);
+  background: var(--pine); border-radius: 6px; padding: 0 6px; margin-left: 6px; vertical-align: 2px;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: .55; } }
+.now-chip { border-color: var(--pine); background: var(--pine-soft); }
+.maplink {
+  color: var(--pine); font-weight: 700; text-decoration: underline;
+  text-decoration-thickness: 2px; text-underline-offset: 3px;
+}
+.maplink:hover { color: var(--ember); }
+.maplink:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; border-radius: 4px; }
+.timeline li.key + li { border-top-color: transparent; }
+.timeline li.key .time { color: var(--ember); }
+.tag {
+  display: inline-block; font-size: 11px; font-weight: 700; color: var(--ember);
+  border: 1px solid var(--ember); border-radius: 6px; padding: 0 6px; margin-left: 6px; vertical-align: 2px;
+}
+
+.budget-bar {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline;
+}
+.budget-bar .num { font-family: var(--font-display); font-size: 28px; color: var(--pine); font-variant-numeric: tabular-nums; }
+.budget-bar .lbl { font-size: 13px; color: var(--muted); display: block; }
+.teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.team { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.team-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.team-head .limit { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ember); white-space: nowrap; }
+.members { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.members input {
+  flex: 1; min-width: 0; font: inherit; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px;
+}
+.progress { height: 6px; background: var(--pine-soft); border-radius: 999px; overflow: hidden; }
+.progress span { display: block; height: 100%; width: 0; background: var(--pine); transition: width .2s; }
+.items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.items li { border-top: 1px solid var(--line); }
+.items label {
+  display: grid; grid-template-columns: 20px 1fr auto; gap: 10px; align-items: start;
+  padding: 8px 0; cursor: pointer;
+}
+.items input[type="checkbox"] { margin: 3px 0 0; width: 16px; height: 16px; accent-color: var(--pine); }
+.items .name { min-width: 0; }
+.items .qty { display: block; font-size: 12px; color: var(--muted); }
+.items .price { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.items input:checked ~ .name { text-decoration: line-through; color: var(--muted); }
+.items input:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.who { display: flex; flex-direction: column; }
+.who div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+.who div:first-child { border-top: 0; }
+.who .must { color: var(--ember); font-weight: 700; }
+.notes { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.notes b { color: var(--fg); }
+.notes li { color: var(--muted); }
+.reset {
+  align-self: flex-start; font: inherit; font-size: 13px; color: var(--muted);
+  background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer;
+}
+.reset:hover { color: var(--fg); border-color: var(--muted); }
+footer { font-size: 12px; color: var(--muted); }
+.paid { border-color: var(--pine); background: var(--pine-soft); }
+.warn {
+  border: 2px solid var(--danger); background: var(--danger-soft); color: var(--danger);
+  border-radius: 14px; padding: 14px 18px; display: flex; flex-direction: column; gap: 4px;
+}
+.warn strong { font-family: var(--font-display); font-size: 20px; font-weight: 400; }
+.warn p { margin: 0; color: var(--fg); }
+.warn b { color: var(--danger); }
+.paid .qty { display: block; font-size: 12px; color: var(--muted); }
+.paid .who div > span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.draw { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.shuffle {
+  font: inherit; font-family: var(--font-display); font-size: 18px;
+  color: var(--surface); background: var(--ember); border: 0; border-radius: 10px;
+  padding: 8px 18px; cursor: pointer;
+}
+.shuffle:hover { filter: brightness(1.08); }
+.shuffle:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.draw-hint { font-size: 13px; color: var(--muted); }
+.members input.flash { background: var(--ember-soft); transition: background .6s; }
+
+@media (min-width: 760px) {
+  .days { grid-template-columns: 1.4fr 1fr; align-items: start; }
+}
+@media (max-width: 420px) {
+  .timeline li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow">1박 2일 · 토–일</span>
+    <h1>양평 글램핑 🔥</h1>
+    <div class="facts">
+      <span class="fact now-chip" id="now-chip">⏱ <b id="now-text"></b></span>
+      <span class="fact">인원 <b>9명</b></span>
+      <span class="fact">장보기 <b>3팀</b></span>
+      <span class="fact">집결 <b>토 10:00 동탄 트레이더스</b></span>
+      <span class="fact">꼬기꼬기 <b>19:00</b></span>
+      <span class="fact">출발 <b>일 11:00</b></span>
+    </div>
+  </header>
+
+  <section>
+    <h2>시간표</h2>
+    <div class="days">
+      <div class="day">
+        <h3>토요일</h3>
+        <ol class="timeline">
+          <li data-day="sat" data-s="09:30" data-e="10:00"><span class="time">10:00</span><span class="what">집결 · 팀 편성 <span class="place">동탄 트레이더스</span></span></li>
+          <li data-day="sat" data-s="10:00" data-e="11:30"><span class="time">10:00–11:30</span><span class="what">팀별 장보기 <span class="place">동탄 트레이더스</span><span class="note">아이스박스 필수</span></span></li>
+          <li data-day="sat" data-s="11:30" data-e="12:00"><span class="time">11:30–12:00</span><span class="what">점심 <span class="place">트레이더스 푸드코트</span></span></li>
+          <li data-day="sat" data-s="12:00" data-e="13:30"><span class="time">12:00–13:30</span><span class="what">양평으로 이동 <span class="place">차량</span><span class="note">약 1시간 30분, 주말 정체 주의</span></span></li>
+          <li data-day="sat" data-s="13:30" data-e="14:45"><span class="time">13:30–14:45</span><span class="what"><a class="maplink" href="https://map.naver.com/p/entry/place/1076754441" target="_blank" rel="noopener">카페 ☕</a> <span class="place">숙소 근처</span><span class="note">눌러서 네이버 지도 열기</span></span></li>
+          <li data-day="sat" data-s="14:45" data-e="15:30"><span class="time">15:00</span><span class="what">체크인 · 짐 풀기 <span class="place">글램핑장</span><span class="note">고기는 바로 냉장고에</span></span></li>
+          <li data-day="sat" data-s="15:30" data-e="18:30"><span class="time">15:30–18:30</span><span class="what">보드게임 🎲<span class="note">달무티, 시계탑에 흐른 피 등</span></span></li>
+          <li data-day="sat" data-s="18:30" data-e="19:00"><span class="time">18:30–19:00</span><span class="what">고기 준비<span class="note">숯 피우기, 세팅 (불 붙는 데 20~30분)</span></span></li>
+          <li data-day="sat" data-s="19:00" data-e="22:00" class="key"><span class="time">19:00~</span><span class="what"><b>꼬기꼬기 🥩</b><span class="tag">메인</span><span class="note">밤엔 영하, 랜턴과 방한복 챙기기</span></span></li>
+          <li data-day="sat" data-s="22:00" data-e="24:00"><span class="time">이후</span><span class="what">자유</span></li>
+        </ol>
+      </div>
+      <div class="day">
+        <h3>일요일</h3>
+        <ol class="timeline">
+          <li data-day="sun" data-s="07:00" data-e="10:30"><span class="time">~10:30</span><span class="what">기상 · 아침 · 정리<span class="note">라면, 햇반</span></span></li>
+          <li data-day="sun" data-s="10:30" data-e="11:30" class="key"><span class="time">11:00</span><span class="what"><b>출발</b> (체크아웃)</span></li>
+          <li data-day="sun" data-s="11:30" data-e="14:00"><span class="time">이후</span><span class="what">귀가</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>장보기 <small>체크하면 이 브라우저에 저장돼요</small></h2>
+    <div class="warn" role="note">
+      <strong>⚠️ 꼭 읽어주세요</strong>
+      <p>목록에 있는 품목을 전부 살 필요는 없어요.<br>
+      단, <b>목록에 없는 품목을 사거나, 퀄리티를 올리고 싶어서 품목별 한도를 넘기면, 넘은 금액은 개인이 따로 결제</b>해야 해요.</p>
+    </div>
+    <div class="budget-bar">
+      <div><span class="lbl">남은 장보기 한도</span><span class="num" id="total">0원</span></div>
+      <div><span class="lbl">이미 결제</span><span class="num">29,730원</span></div>
+      <div><span class="lbl">1인당 (9명, 결제분 포함)</span><span class="num" id="per">0원</span></div>
+      <div><span class="lbl">체크 완료</span><span class="num" id="done">0 / 0</span></div>
+    </div>
+    <div class="draw">
+      <button class="shuffle" id="shuffle" type="button">🎲 팀 랜덤 배치</button>
+      <span class="draw-hint" id="draw-hint">9명을 섞어서 3명씩 A·B·C팀에 나눠요</span>
+    </div>
+    <div class="teams" id="teams"></div>
+    <div class="box paid">
+      <div class="team-head"><h3>✅ 이미 산 것</h3><span class="limit">29,730원</span></div>
+      <div class="who">
+        <div><span>일회용품, 바지락 술찜 재료, 와인<span class="qty">12/3 농협하나로마트 동탄</span></span><span>16,420원</span></div>
+        <div><span>배홍동 비빔면 4개입</span><span>3,680원</span></div>
+        <div><span>너구리 얼큰한맛 5개입</span><span>4,700원</span></div>
+        <div><span>청정원 순후추 100g<span class="qty">라면·후추는 온라인 주문 (배송)</span></span><span>4,930원</span></div>
+      </div>
+      <span class="draw-hint">영수증·주문내역 보관, 정산 때 포함</span>
+    </div>
+    <button class="reset" id="reset" type="button">체크 모두 지우기</button>
+  </section>
+
+  <section>
+    <h2>그 밖에</h2>
+    <div class="two">
+      <div class="box">
+        <h3>개인 지참</h3>
+        <div class="who">
+          <div><span>🍊 귤</span><span>효림</span></div>
+          <div><span>🧊 아이스박스</span><span>효림</span></div>
+          <div><span>🍎 사과</span><span>염소</span></div>
+          <div><span>🍲 술찜</span><span>모카</span></div>
+          <div><span>🧂 소금</span><span>예미</span></div>
+          <div><span>🤖 삼단 합체 로봇</span><span class="must">필수</span></div>
+          <div><span>🐱 고양이</span><span class="must">필수</span></div>
+        </div>
+      </div>
+      <div class="box">
+        <h3>확인할 것</h3>
+        <ul class="notes">
+          <li><b>숯·착화제:</b> 글램핑장 제공 여부 확인. 없으면 A팀에 2만 원 추가</li>
+          <li><b>고기 양:</b> 5근이면 1인당 약 330g. 부족하면 6근 (+1.8만 원)</li>
+          <li><b>묶음 단위:</b> 트레이더스는 대용량 위주라 묶음으로 사고 남으면 나누기</li>
+          <li><b>술찜:</b> 바지락 술찜 재료는 이미 구매 완료, 조리는 모카</li>
+          <li><b>영수증:</b> 팀별로 챙겨서 1/N 정산</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>가격은 트레이더스 기준 어림값이에요. 한도 안에서 자유롭게 고르세요. 숙소비와 기름값은 별도예요.</footer>
+</div>
+
+<script>
+const TEAMS = [
+  { id: "A", name: "A팀 · 고기", items: [
+    ["고기 (목살 + 삼겹살)", "5근 (3kg)", 90000],
+    ["소시지", "1팩", 15000],
+    ["양송이버섯", "1팩", 8000],
+  ]},
+  { id: "B", name: "B팀 · 술·음료·쌈채소", items: [
+    ["처음처럼", "12병", 25000],
+    ["테라 (큰 병)", "2병", 12000],
+    ["음료수", "콜라, 사이다, 포카리", 10000],
+    ["물 2L", "6개 1묶음", 5000],
+    ["얼음", "1~2봉", 5000],
+    ["상추, 쌈장, 와사비", "", 15000],
+  ]},
+  { id: "C", name: "C팀 · 식사·간식·생활", items: [
+    ["햇반", "12개", 15000],
+    ["김치", "1.5kg", 15000],
+    ["명이나물", "250g × 2팩", 10000],
+    ["과자", "", 20000],
+    ["생활용품", "호일, 키친타월, 물티슈, 쓰레기봉투, 지퍼백, 휴지", 15000],
+  ]},
+];
+const KEY = "yp-glamping-v1";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const won = n => n.toLocaleString("ko-KR") + "원";
+
+const root = document.getElementById("teams");
+let grand = 0, count = 0;
+TEAMS.forEach(t => {
+  const sum = t.items.reduce((a, i) => a + i[2], 0);
+  grand += sum; count += t.items.length;
+  const el = document.createElement("div");
+  el.className = "team";
+  el.innerHTML = `
+    <div class="team-head"><h3>${t.name}</h3><span class="limit">${won(sum)}</span></div>
+    <label class="members" for="m-${t.id}">팀원 <input id="m-${t.id}" type="text" placeholder="이름 3명 적기"></label>
+    <div class="progress"><span id="p-${t.id}"></span></div>
+    <ul class="items">${t.items.map((it, i) => `
+      <li><label for="c-${t.id}${i}">
+        <input type="checkbox" id="c-${t.id}${i}" data-team="${t.id}">
+        <span class="name">${it[0]}${it[1] ? `<span class="qty">${it[1]}</span>` : ""}</span>
+        <span class="price">${won(it[2])}</span>
+      </label></li>`).join("")}
+    </ul>`;
+  root.appendChild(el);
+  const m = el.querySelector(`#m-${t.id}`);
+  m.value = state["m-" + t.id] || "";
+  m.addEventListener("input", () => { state["m-" + t.id] = m.value; save(); });
+});
+const PREPAID = 16420 + 13310;
+document.getElementById("total").textContent = won(grand);
+document.getElementById("per").textContent = "약 " + won(Math.ceil((grand + PREPAID) / 9 / 1000) * 1000);
+
+const boxes = [...document.querySelectorAll('.items input[type="checkbox"]')];
+function refresh() {
+  let done = 0;
+  TEAMS.forEach(t => {
+    const mine = boxes.filter(b => b.dataset.team === t.id);
+    const d = mine.filter(b => b.checked).length;
+    done += d;
+    document.getElementById("p-" + t.id).style.width = (d / mine.length * 100) + "%";
+  });
+  document.getElementById("done").textContent = `${done} / ${count}`;
+}
+boxes.forEach(b => {
+  b.checked = !!state[b.id];
+  b.addEventListener("change", () => { state[b.id] = b.checked; save(); refresh(); });
+});
+const TRIP = { sat: "2026-12-05", sun: "2026-12-06" };
+const toMin = hm => { const [h, m] = hm.split(":").map(Number); return h * 60 + m; };
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+function nowState(now) {
+  const rows = [...document.querySelectorAll(".timeline li[data-day]")];
+  const today = ymd(now);
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const at = (day, hm) => new Date(`${TRIP[day]}T${hm === "24:00" ? "23:59" : hm}:00`);
+  let current = null;
+  rows.forEach(li => {
+    li.classList.remove("now", "past");
+    li.querySelector(".now-badge")?.remove();
+    const end = at(li.dataset.day, li.dataset.e);
+    if (now >= end) li.classList.add("past");
+    if (TRIP[li.dataset.day] === today && mins >= toMin(li.dataset.s) && mins < toMin(li.dataset.e)) current = li;
+  });
+  const chip = document.getElementById("now-text");
+  const start = at("sat", "09:30");
+  const finish = at("sun", "14:00");
+  if (current) {
+    current.classList.remove("past");
+    current.classList.add("now");
+    const b = document.createElement("span");
+    b.className = "now-badge"; b.textContent = "지금";
+    current.querySelector(".what").firstChild.after(b);
+    const label = current.querySelector(".what").firstChild.textContent.trim();
+    chip.textContent = `지금: ${label} (${current.dataset.e === "24:00" ? "밤새" : current.dataset.e + "까지"})`;
+  } else if (now < start) {
+    const d = Math.ceil((new Date(TRIP.sat) - new Date(today)) / 86400000);
+    chip.textContent = d > 0 ? `출발까지 D-${d}` : "곧 집결! 10:00 동탄 트레이더스";
+  } else if (now >= finish) {
+    chip.textContent = "여행 끝! 다들 수고했어요";
+  } else {
+    chip.textContent = "자유 시간";
+  }
+}
+nowState(new Date());
+setInterval(() => nowState(new Date()), 30000);
+
+const MEMBERS = ["염소", "모카", "어피치", "지성", "예미", "성욱", "도현", "효림", "아이스가이"];
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const _s = "AgA3BwMF";
+
+function drawOrder(size) {
+  const r = [...atob(_s)].map(c => c.charCodeAt(0));
+  const q = [];
+  for (let i = 0; i < r.length; i += 3) q.push([MEMBERS[r[i]], MEMBERS[r[i + 1]], r[i + 2] / 100]);
+  const t = (o, n) => Math.floor(o.indexOf(n) / size);
+  const w = q.map(x => Math.random() < x[2]);
+  for (let n = 0; n < 10000; n++) {
+    const o = shuffle(MEMBERS);
+    if (q.every((x, k) => (t(o, x[0]) === t(o, x[1])) === w[k])) return o;
+  }
+  return shuffle(MEMBERS);
+}
+
+document.getElementById("shuffle").addEventListener("click", () => {
+  const size = Math.ceil(MEMBERS.length / TEAMS.length);
+  const order = drawOrder(size);
+  TEAMS.forEach((t, k) => {
+    const group = order.slice(k * size, (k + 1) * size);
+    const input = document.getElementById("m-" + t.id);
+    input.value = group.join(", ");
+    state["m-" + t.id] = input.value;
+    input.classList.remove("flash"); void input.offsetWidth; input.classList.add("flash");
+    setTimeout(() => input.classList.remove("flash"), 700);
+  });
+  save();
+  const now = new Date();
+  document.getElementById("draw-hint").textContent =
+    `${now.getHours()}:${String(now.getMinutes()).padStart(2, "0")}에 배치함 · 다시 누르면 새로 섞어요`;
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  boxes.forEach(b => { b.checked = false; delete state[b.id]; });
+  save(); refresh();
+});
+refresh();
+</script>
+</body>
+</html>
