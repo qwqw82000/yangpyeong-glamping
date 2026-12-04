@@ -98,6 +98,44 @@ header { display: flex; flex-direction: column; gap: 14px; }
   text-decoration-thickness: 2px; text-underline-offset: 3px;
 }
 .maplink:hover { color: var(--ember); }
+html { scroll-padding-top: 72px; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--surface);
+}
+.topnav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.topnav-in {
+  max-width: 880px; margin: 0 auto; display: flex; align-items: center; gap: 8px 16px;
+  flex-wrap: wrap; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.brand { font-family: var(--font-display); font-size: 18px; color: var(--fg); text-decoration: none; }
+.navlinks { display: flex; gap: 14px; flex: 1; min-width: 0; }
+.navlinks a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+.navlinks a:hover { color: var(--pine); }
+.upload {
+  font-family: var(--font-display); font-size: 16px; text-decoration: none; white-space: nowrap;
+  color: var(--surface); background: var(--pine); border-radius: 10px; padding: 6px 14px;
+}
+.upload:hover { filter: brightness(1.1); }
+.upload:focus-visible, .navlinks a:focus-visible, .brand:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+.upload.off { background: var(--line); color: var(--muted); }
+@media (max-width: 480px) {
+  .navlinks { order: 3; flex-basis: 100%; }
+  .brand { flex: 1; }
+}
+.payer {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--surface); border: 2px solid var(--ember); border-radius: 14px; padding: 14px 18px;
+}
+.payer-icon { font-size: 24px; line-height: 1.2; }
+.payer p { margin: 0; color: var(--muted); }
+.payer p b:first-child { color: var(--ember); font-size: 16px; }
 .maplink:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; border-radius: 4px; }
 .timeline li.key + li { border-top-color: transparent; }
 .timeline li.key .time { color: var(--ember); }
@@ -182,7 +220,18 @@ footer { font-size: 12px; color: var(--muted); }
 </style>
 </head>
 <body>
-<div class="wrap">
+<nav class="topnav" aria-label="바로가기">
+  <div class="topnav-in">
+    <a class="brand" href="#top">⛺ 양평 글램핑</a>
+    <div class="navlinks">
+      <a href="#schedule">시간표</a>
+      <a href="#shopping">장보기</a>
+      <a href="#etc">그 밖에</a>
+    </div>
+    <a class="upload" id="upload" href="#" target="_blank" rel="noopener">🧾 영수증 업로드</a>
+  </div>
+</nav>
+<div class="wrap" id="top">
 
   <header>
     <span class="eyebrow">1박 2일 · 토–일</span>
@@ -197,9 +246,14 @@ footer { font-size: 12px; color: var(--muted); }
       <a class="fact maplink" href="https://naver.me/5r9zlMXo" target="_blank" rel="noopener">🛒 트레이더스 지도</a>
       <a class="fact maplink" href="https://naver.me/5ss0cQSP" target="_blank" rel="noopener">⛺ 글램핑장 지도</a>
     </div>
+    <div class="payer">
+      <span class="payer-icon" aria-hidden="true">💳</span>
+      <p><b>여행 도중 결제는 모두 염소가 해요.</b><br>
+      카페, 현장 추가 구매, 숙소 현장 결제 등은 염소가 결제하고, 영수증은 상단 <b>🧾 영수증 업로드</b>로 올려주세요. 나중에 한꺼번에 1/N 정산해요.</p>
+    </div>
   </header>
 
-  <section>
+  <section id="schedule">
     <h2>시간표</h2>
     <div class="days">
       <div class="day">
@@ -228,7 +282,7 @@ footer { font-size: 12px; color: var(--muted); }
     </div>
   </section>
 
-  <section>
+  <section id="shopping">
     <h2>장보기 <small>체크하면 이 브라우저에 저장돼요</small></h2>
     <div class="warn" role="note">
       <strong>⚠️ 꼭 읽어주세요</strong>
@@ -259,7 +313,7 @@ footer { font-size: 12px; color: var(--muted); }
     <button class="reset" id="reset" type="button">체크 모두 지우기</button>
   </section>
 
-  <section>
+  <section id="etc">
     <h2>그 밖에</h2>
     <div class="two">
       <div class="box">
@@ -281,7 +335,7 @@ footer { font-size: 12px; color: var(--muted); }
           <li><b>고기 양:</b> 5근이면 1인당 약 330g. 부족하면 6근 (+1.8만 원)</li>
           <li><b>묶음 단위:</b> 트레이더스는 대용량 위주라 묶음으로 사고 남으면 나누기</li>
           <li><b>술찜:</b> 바지락 술찜 재료는 이미 구매 완료, 조리는 모카</li>
-          <li><b>영수증:</b> 팀별로 챙겨서 1/N 정산</li>
+          <li><b>영수증:</b> 장보기는 팀별로 챙기고, 사진은 상단 <b>🧾 영수증 업로드</b>로 올리기</li>
         </ul>
       </div>
     </div>
@@ -361,6 +415,15 @@ boxes.forEach(b => {
   b.checked = !!state[b.id];
   b.addEventListener("change", () => { state[b.id] = b.checked; save(); refresh(); });
 });
+const RECEIPT_URL = "https://drive.google.com/drive/folders/10v5TDoAvpbDr4dFG91P6vMuzbWNqw8x6?usp=sharing";
+(() => {
+  const up = document.getElementById("upload");
+  if (RECEIPT_URL) { up.href = RECEIPT_URL; return; }
+  up.classList.add("off");
+  up.removeAttribute("target");
+  up.addEventListener("click", e => { e.preventDefault(); up.textContent = "🧾 업로드 폴더 준비 중"; });
+})();
+
 const TRIP = { sat: "2026-12-05", sun: "2026-12-06" };
 const toMin = hm => { const [h, m] = hm.split(":").map(Number); return h * 60 + m; };
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
